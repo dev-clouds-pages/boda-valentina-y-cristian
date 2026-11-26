@@ -70,11 +70,14 @@ if (invitado) {
     $('c-dias').textContent = Math.floor(min / 1440);
     $('c-horas').textContent = Math.floor((min % 1440) / 60);
     $('c-min').textContent = min % 60;
+    // segundos del minuto
+    $('c-seg').textContent = Math.floor((falta % 60000) / 1000);
     caja.hidden = false;
     return true;
   };
   if (pintar()) {
-    const id = setInterval(() => { if (!pintar()) clearInterval(id); }, 30000);
+    // pintar cada segundo
+    const id = setInterval(() => { if (!pintar()) clearInterval(id); }, 1000);
   }
 })();
 
